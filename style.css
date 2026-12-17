@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; --bg:#f4f6f8; --card:#fff; --text:#17202a; --line:#d5dde5; --accent:#1f6feb; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#11161c; --card:#1b232c; --text:#e8edf2; --line:#303b47; --accent:#6ea8ff; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui, sans-serif; }
+main { max-width:720px; margin:0 auto; padding:40px 16px; }
+h1 { margin:0 0 24px; font-size:2rem; }
+.notes { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; }
+.notes a {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:72px; padding:16px 20px;
+  background:var(--card); color:inherit; text-decoration:none;
+  border:1px solid var(--line); border-radius:10px;
+  font-size:1.1rem; font-weight:600; overflow-wrap:anywhere;
+}
+.notes small { display:block; margin-top:4px; font-size:.8rem; font-weight:400; opacity:.7; }
+.notes a::after { content:"PDF"; font-size:.75rem; color:var(--accent); }
+.notes a:hover, .notes a:focus-visible { border-color:var(--accent); outline:2px solid var(--accent); }
