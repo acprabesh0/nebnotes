@@ -17,3 +17,10 @@ h1 { margin:0 0 24px; font-size:2rem; }
 .notes small { display:block; margin-top:4px; font-size:.8rem; font-weight:400; opacity:.7; }
 .notes a::after { content:"PDF"; font-size:.75rem; color:var(--accent); }
 .notes a:hover, .notes a:focus-visible { border-color:var(--accent); outline:2px solid var(--accent); }
+
+/* PDF viewer page */
+.bar { position:sticky; top:0; display:flex; justify-content:space-between; padding:14px 16px; background:var(--card); border-bottom:1px solid var(--line); }
+.bar a { color:var(--accent); font-weight:600; text-decoration:none; }
+#status { padding:0 16px; }
+#pages { max-width:900px; margin:0 auto; padding:8px; }
+#pages canvas { display:block; width:100%; height:auto; margin-bottom:8px; background:#fff; }
