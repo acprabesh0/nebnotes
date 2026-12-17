@@ -6,11 +6,17 @@ const notes = [
   { title: "Physical Chemistry",  file: "pdfs/Physical_Chemistry.pdf", updated: "Upto Ether" },
 ];
 
+
 const list = document.getElementById("notes");
+const isPhone = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)
+  || matchMedia("(pointer: coarse)").matches;
 
 for (const note of notes) {
   const link = document.createElement("a");
-  link.href = note.file;
+  // Phones use this site's viewer.html, computers open the PDF directly
+  link.href = isPhone
+    ? "viewer.html?file=" + encodeURIComponent(note.file)
+    : note.file;
 
   const label = document.createElement("span");
   label.textContent = note.title;
